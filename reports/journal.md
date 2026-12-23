@@ -67,3 +67,17 @@ the tests on it, 1 failed and 5 passed. The failed one was the exact threshold t
 because IoU of exactly 0.50 was now counted as FP. After putting >= back, all
 evaluator tests passed. My original code and fixtures were not changed. This showed
 me that the test can really catch this mistake.
+### Pipeline sketch
+
+#### What I thought, where I went wrong and what I learned
+My first idea was that the frame is padded to the size YOLO needs without stretching,
+then the model gives boxes and class probabilities, NMS removes the duplicates and
+ByteTrack follows each object. The main flow was correct, but I missed some things.
+The frame is first resized keeping its shape and only then padded to 640x640. I said
+the output is 7 values, but it depends on the number of classes, as YOLOv8 gives 4 box
+values and one score for each class. I also mixed up the normalised values. They are
+used in the training labels, while the predicted boxes are in pixels of the padded
+image. The biggest thing I missed was the last step, that the boxes must be brought
+back to the original frame by removing the padding and undoing the scale. For a
+640x480 frame there is 80 px padding on top and bottom, so only top and bottom of the
+box change.
