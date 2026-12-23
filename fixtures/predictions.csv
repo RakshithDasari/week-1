@@ -1,0 +1,7 @@
+image_id,prediction_id,label,score,left,top,right,bottom
+frame01,p1,parcel,0.90,20,0,120,100
+frame01,p2,parcel,0.80,0,0,100,100
+frame02,p3,parcel,0.87,20,20,120,120
+frame02,p4,bag,0.76,240,150,340,250
+frame03,p5,parcel,0.72,40,40,80,80
+frame05,p6,parcel,0.65,0,0,60,120

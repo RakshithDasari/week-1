@@ -1,0 +1,1 @@
+date,task,tool_or_model,initial_prediction,prompt_summary,suggestion,independent_check,evidence_ref,accepted_changed_or_rejected,reason,remaining_uncertainty

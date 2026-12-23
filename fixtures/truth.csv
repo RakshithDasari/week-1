@@ -1,0 +1,6 @@
+image_id,truth_id,label,left,top,right,bottom
+frame01,g1,parcel,0,0,100,100
+frame02,g2,parcel,20,20,120,120
+frame02,g3,parcel,240,150,340,250
+frame04,g4,parcel,40,60,140,160
+frame05,g5,parcel,0,0,120,120
