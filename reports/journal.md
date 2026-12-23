@@ -31,3 +31,12 @@ and not as pixels, so it stays the same even if the image is resized. YOLO train
 labels use this format.
 After adding to_normalized, both tests passed (2 passed). This only covers normal
 boxes. Broken boxes are not rejected yet, and converting back to pixels is pending.
+
+#### Looping and exception handling
+I did not want to write a separate test function for every box, because that is the
+same code again and again and we should follow DRY. So I asked whether a loop can be
+used. With the LLM's help I got to know about pytest parametrize, which runs one
+function for every row of boxes.csv and shows pass or fail for each one separately.
+
+I also felt that we will need some exception handling, because a converter should not
+accept any box blindly. The LLM suggested writing the tests first and then the checks
