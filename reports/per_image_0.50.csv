@@ -1,0 +1,7 @@
+image_id,tp,fp,fn
+frame01,1,1,0
+frame02,1,1,1
+frame03,0,1,0
+frame04,0,0,1
+frame05,1,0,0
+frame06,0,0,0

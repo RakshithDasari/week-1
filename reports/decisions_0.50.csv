@@ -1,0 +1,7 @@
+image_id,prediction_id,truth_id,iou,decision
+frame01,p1,g1,0.6666666666666666,TP
+frame01,p2,,0.0,FP
+frame02,p3,g2,1.0,TP
+frame02,p4,,0.0,FP
+frame03,p5,,0.0,FP
+frame05,p6,g5,0.5,TP

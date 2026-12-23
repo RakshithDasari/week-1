@@ -40,3 +40,21 @@ function for every row of boxes.csv and shows pass or fail for each one separate
 
 I also felt that we will need some exception handling, because a converter should not
 accept any box blindly. The LLM suggested writing the tests first and then the checks
+
+#### NMS and the evaluator
+In the beginning I was confused between the evaluator and NMS, because both of them
+use IoU. Then I understood that NMS removes duplicate boxes by comparing one
+prediction with another, but the evaluator compares each prediction with the ground
+truth and only marks it. So we did not add NMS, and an extra box is counted as false
+positive.
+
+I learned that IoU is the overlap area divided by the total area of both boxes. The
+prediction with higher score gets matched first, and one truth box can be used only
+once. From this we get TP, FP and FN, and then precision, recall and F1 at 0.50 and
+0.75. If the bottom part of a formula is zero, we write NA.
+
+One thing I did not think of was a box with zero area. Then IoU has to divide by
+zero and the code crashes. To handle this, iou now checks first that right is more
+than left and bottom is more than top, otherwise it raises ValueError with a clear
+message. From this I learned that tests passing does not mean every input is safe.
+The evaluator code was written with LLM help and I am still verifying it by hand.
