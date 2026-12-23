@@ -58,3 +58,12 @@ zero and the code crashes. To handle this, iou now checks first that right is mo
 than left and bottom is more than top, otherwise it raises ValueError with a clear
 message. From this I learned that tests passing does not mean every input is safe.
 The evaluator code was written with LLM help and I am still verifying it by hand.
+
+### Task 3: Breaking it on purpose
+
+#### Broken copy test
+I copied evaluator.py into a broken folder and changed >= to > in the copy. When I ran
+the tests on it, 1 failed and 5 passed. The failed one was the exact threshold test,
+because IoU of exactly 0.50 was now counted as FP. After putting >= back, all
+evaluator tests passed. My original code and fixtures were not changed. This showed
+me that the test can really catch this mistake.
