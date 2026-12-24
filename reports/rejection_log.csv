@@ -1,0 +1,5 @@
+item,issue,decision,reason
+whole dataset,none,0 images rejected,code checks on all 390 images found no problems and visual inspection of 100 images found no missing or wrong boxes
+inspect #49,two boxes overlap,kept,one parcel partly hides the other and both are labelled
+inspect #91,two boxes overlap,kept,long parcel lies diagonally so its rectangle overlaps the neighbour
+whole dataset,damaged box class has no examples,class not used,nothing to learn from

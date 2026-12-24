@@ -96,3 +96,10 @@ that images with the same background do not go in both.
 ## Day 2: Checking the dataset
 
 Today I did the data audit on Parcel2D Real in Colab, and honestly first time I was doing this for a vision model. I thought it will be like df.head() and done, but here the data is images and a JSON file, so I had to first understand the folders with all those random looking IDs. In total there are 390 images and 532 boxes. One surprise was that two classes are listed, normal box and damaged box, but damaged box has zero examples, so my model cannot learn damage from this. Also there is no image without a box, and test has 294 images while the paper says 297, which I still don't know why. Code showed no image or box problems, but code only tells if a box is possible, not if it is actually on the parcel, so I saw 5 overlays with my own eyes and all were correct. One had two overlapping boxes and I got doubt whether it counts, but it does because both parcels need their own box. Downloading from Colab also confused me little bit (the download option was hiding in the File menu only). I also saw some new CSV files in reports and was wondering from where they came, turns out my own evaluator had made them on Day 1 only.
+
+### 100 image check
+I looked at 100 images with boxes drawn, on indoor plywood, a lift corner and an
+outdoor road. I did not find any missing or wrong box. #49 and #91 looked little
+suspicious because the boxes were crossing, so I zoomed in. Both were fine. In #49 one
+parcel hides part of the other, and in #91 the long parcel is lying diagonally, so its
+rectangle takes extra space. I learned that overlapping boxes does not mean wrong labels.
