@@ -22,6 +22,9 @@ Checked from the web pages on 23 Dec 2026, with LLM help. Image contents not ver
 ## Decision (24 Dec 2026)
 Picked Parcel2D Real for the audit. Status: provisional, approval pending.
 
+Licence checked by me on the Zenodo page (24 Dec 2026): CC BY 4.0 (Rights section).
+Use is allowed with credit. No separate statement seen for annotations.
+
 ## Proposed split (not frozen)
 Group near-identical scenes first, then split the groups about 70/15/15 into train,
 validation and test, so one scene never appears in two of them.
