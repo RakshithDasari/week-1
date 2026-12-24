@@ -24,7 +24,7 @@ def match(predictions: list[dict], truths: list[dict], threshold: float):
             value = iou(p["box"], t["box"])
             if value > best_iou:
                 best_id, best_iou = t["id"], value
-        if best_id is not None and best_iou >= threshold:
+        if best_id is not None and best_iou > threshold:
             used.add(best_id)
             decisions.append((p["id"], best_id, best_iou, "TP"))
         else:

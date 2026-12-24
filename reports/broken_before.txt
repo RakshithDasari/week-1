@@ -4,6 +4,20 @@ rootdir: C:\Users\Rakshith\Desktop\condor\Week-01-Intern\Week-01
 configfile: pytest.ini
 collected 6 items
 
-tests\test_evaluator.py ......                                           [100%]
+tests\test_evaluator.py ..F...                                           [100%]
 
-============================== 6 passed in 0.02s ==============================
+================================== FAILURES ===================================
+______________________ test_exact_threshold_is_accepted _______________________
+
+    def test_exact_threshold_is_accepted():
+        decisions, _ = match([box("a", [0, 0, 5, 10])], [box("g", [0, 0, 10, 10])], 0.5)
+>       assert decisions[0][3] == "TP"
+E       AssertionError: assert 'FP' == 'TP'
+E         
+E         - TP
+E         + FP
+
+tests\test_evaluator.py:29: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_evaluator.py::test_exact_threshold_is_accepted - AssertionE...
+========================= 1 failed, 5 passed in 0.25s =========================
