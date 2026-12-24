@@ -1,1 +1,2 @@
 *.ipynb linguist-detectable=false
+reports/split_manifest.csv -text

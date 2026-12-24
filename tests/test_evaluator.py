@@ -1,5 +1,5 @@
 import pytest
-from evaluator import iou, match, metrics
+from evaluator import iou, match, metrics, load_boxes
 
 
 # small helper so I don't have to write the full dictionary again and again
@@ -46,3 +46,24 @@ def test_empty_frame():
 def test_zero_area_boxes_are_rejected():
     with pytest.raises(ValueError):
         iou([5, 5, 5, 5], [5, 5, 5, 5])
+
+
+# run the whole truth file through the evaluator with two extreme "students"
+def score_all(make_predictions):
+    truths = load_boxes("truth.csv", "truth_id")
+    tp = fp = fn = 0
+    for image in {t["image"] for t in truths}:
+        here = [t for t in truths if t["image"] == image]
+        decisions, missed = match(make_predictions(here), here, 0.5)
+        tp += sum(d[3] == "TP" for d in decisions)
+        fp += sum(d[3] == "FP" for d in decisions)
+        fn += len(missed)
+    return metrics(tp, fp, fn)
+
+
+def test_perfect_predictions():
+    assert score_all(lambda truths: [dict(t, score=1.0) for t in truths]) == (1, 1, 1)
+
+
+def test_empty_predictions():
+    assert score_all(lambda truths: []) == ("NA", 0, 0)
