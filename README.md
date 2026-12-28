@@ -15,6 +15,8 @@ pip install -r requirements.txt
 ```powershell
 python -m pytest            # tests
 python src\evaluator.py     # writes CSV results to reports/
+python src\overlay.py      # draws box overlays in reports/
+python src\compare.py      # compares the evaluator with pycocotools
 ```
 
 ## Folders
@@ -22,12 +24,13 @@ python src\evaluator.py     # writes CSV results to reports/
 - `src/` code, `tests/` tests, `fixtures/` sample CSVs (do not edit)
 - `broken/` deliberately broken copy
 - `reports/` results, audit overlays, journal
-- `notebook/` Parcel2D audit (run in Colab)
+- `notebook/` Parcel2D audit and data split (run in Colab)
 
 ## Status
 
 - Box conversion, evaluator and broken copy test: done
-- Data audit: in progress, dataset approval pending
+- Data audit: done, dataset approved
+- Data split and evaluation checks: done
 - Training: not started
 
 ## Data
