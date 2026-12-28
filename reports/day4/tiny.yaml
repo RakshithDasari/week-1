@@ -1,0 +1,5 @@
+path: /content/tiny
+train: images
+val: images
+names:
+  0: parcel

@@ -25,13 +25,14 @@ python src\compare.py      # compares the evaluator with pycocotools
 - `broken/` deliberately broken copy
 - `reports/` results, audit overlays, journal
 - `notebook/` Parcel2D audit and data split (run in Colab)
+- `notebook/parcel_train.ipynb` YOLOv8n overfit on 16 train images (Colab GPU), results in `reports/day4/`
 
 ## Status
 
 - Box conversion, evaluator and broken copy test: done
 - Data audit: done, dataset approved
 - Data split and evaluation checks: done
-- Training: not started
+- Training: tiny overfit run done (pipeline check), full training not done
 
 ## Data
 

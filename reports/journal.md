@@ -110,3 +110,20 @@ I grouped near-duplicate images with an 8x8 fingerprint and froze a group-wise s
 planted duplicate. Perfect and empty predictions gave the expected scores, and my
 evaluator matched pycocotools at IoU 0.5 and 0.75. The split is not perfect: 38 pairs at
 distance 4 still cross splits.
+
+## Day 4: Tiny overfit
+Today I trained YOLOv8n for the first time, with the LLM as my tutor. First I checked
+the GPU and the manifest md5, so I know I am using the frozen split. My file vanished
+once because changing to GPU gives a new machine. Then I picked 16 images only from
+train, each from a different group, so val and test stay unseen and the images are not
+copies. Next I converted the labels to YOLO format with my own to_normalized, and drew
+them back on the images, because if labels are wrong the model learns wrong things and
+I will keep blaming the model. After that I trained from fresh weights with no
+pretrained loading and augmentation off, for max 500 epochs, because the goal was only
+to see if it can memorise. I saved the seed and the starting weights md5 so it can be
+repeated. Score stayed almost zero till around epoch 100 and I thought something broke,
+but it climbed to 1.0. Losses kept falling, with one spike at the start which recovered.
+Last I checked predictions with my own evaluator and got 20 TP, 0 FP, 0 FN at both 0.5
+and 0.75. I learned that this kind of test checks the pipeline and not the accuracy,
+because these are the same images it learned from. The outcome is that the pipeline and
+labels work, and full training is still not done.

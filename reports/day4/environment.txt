@@ -1,0 +1,5 @@
+python 3.13.18
+torch 2.14.1+cu130
+ultralytics 8.4.264
+GPU Tesla T4
+seed 0
