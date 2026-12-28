@@ -103,3 +103,10 @@ outdoor road. I did not find any missing or wrong box. #49 and #91 looked little
 suspicious because the boxes were crossing, so I zoomed in. Both were fine. In #49 one
 parcel hides part of the other, and in #91 the long parcel is lying diagonally, so its
 rectangle takes extra space. I learned that overlapping boxes does not mean wrong labels.
+
+## Day 3: Protecting the evaluation
+I grouped near-duplicate images with an 8x8 fingerprint and froze a group-wise split of
+273/59/58 at cut-off 3. The leakage check found 0 pairs on the real split and caught a
+planted duplicate. Perfect and empty predictions gave the expected scores, and my
+evaluator matched pycocotools at IoU 0.5 and 0.75. The split is not perfect: 38 pairs at
+distance 4 still cross splits.

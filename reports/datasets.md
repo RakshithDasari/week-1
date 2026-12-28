@@ -20,13 +20,17 @@ Checked from the web pages on 23 Dec 2026, with LLM help. Image contents not ver
 - Conveyor boxes and parcel-detect: who owns the original photos.
 
 ## Decision (24 Dec 2026)
-Picked Parcel2D Real for the audit. Status: provisional, approval pending.
+Picked Parcel2D Real for the audit. Status: approved.
 
 Licence checked by me on the Zenodo page (24 Dec 2026): CC BY 4.0 (Rights section).
 Use is allowed with credit. No separate statement seen for annotations.
 
-## Proposed split (not frozen)
-Group near-identical scenes first, then split the groups about 70/15/15 into train,
-validation and test, so one scene never appears in two of them.
-Open questions: how to identify scenes, and why the test split has 294 images when the
-paper says 297.
+## Frozen split
+Images were grouped by an 8x8 fingerprint at cut-off 3, and whole groups were assigned
+to train, validation and test: 273/59/58 images.
+Manifest: `split_manifest.csv`, md5 e59efe6914a190d11b2e7876ae4a975a.
+
+Limitations: validation has 3 groups and test has 4, and 38 pairs at distance 4 cross
+splits, so some near duplicates may remain.
+
+Open question: why the original test folder has 294 images when the paper says 297.
