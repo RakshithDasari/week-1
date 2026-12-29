@@ -127,3 +127,17 @@ Last I checked predictions with my own evaluator and got 20 TP, 0 FP, 0 FN at bo
 and 0.75. I learned that this kind of test checks the pipeline and not the accuracy,
 because these are the same images it learned from. The outcome is that the pipeline and
 labels work, and full training is still not done.
+
+## Day 5
+
+### Stopping and resuming
+Today I checked if training can continue after it stops in between. First I ran 40 epochs straight (Run A). Then I ran it again and stopped it on purpose after epoch 20, and started it again from last.pt (Run B). It continued from epoch 21, and step and learning rate were same as Run A for all 40 epochs. I only compared these two, not the losses or weights. Ultralytics version was 8.4.265 today (Day 4 was 8.4.264) because my version pin did not apply.
+
+### How long full training will take
+I ran 3 epochs on 273 train and 59 val images on a T4. Leaving the first one, it was about 9.9 sec per epoch, so 100 epochs should be around 17 minutes. Setup and dataset download are extra. It is only an estimate.
+
+### One thing that went wrong
+With cut-off 2 in the split, about half of the 8 pairs I checked across splits were almost the same picture. So the model could have been tested on something it had already seen. I changed the cut-off to 3. Some similar pairs may still be there.
+
+### Pending
+Teammate testing is not done yet. I will add the result after they try it.
