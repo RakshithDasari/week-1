@@ -18,7 +18,7 @@ def test_b01():
 with open("fixtures/boxes.csv", newline="") as f:
     ROWS = {row["case_id"]: row for row in csv.DictReader(f)}
 
-# fill in "ok" or "reject" for the None ones
+# expected result for each case
 EXPECTED = {
     "b01": "ok", "b02": "ok", "b03": "ok", "b04": "ok", "b05": "reject",
     "b06": "reject", "b07": "reject", "b08": "reject", "b09": "reject", "b10": "reject",

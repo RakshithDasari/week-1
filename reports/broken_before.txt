@@ -1,6 +1,6 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
-rootdir: C:\Users\Rakshith\Desktop\condor\Week-01-Intern\Week-01
+rootdir: .
 configfile: pytest.ini
 collected 6 items
 

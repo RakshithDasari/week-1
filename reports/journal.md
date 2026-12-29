@@ -67,6 +67,7 @@ the tests on it, 1 failed and 5 passed. The failed one was the exact threshold t
 because IoU of exactly 0.50 was now counted as FP. After putting >= back, all
 evaluator tests passed. My original code and fixtures were not changed. This showed
 me that the test can really catch this mistake.
+The file in broken/ is left with > on purpose, so the failing test can be shown again.
 ### Pipeline sketch
 
 #### What I thought, where I went wrong and what I learned
