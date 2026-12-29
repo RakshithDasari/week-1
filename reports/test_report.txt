@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 20 items
+
+tests/test_boxes.py::test_simple_example PASSED                          [  5%]
+tests/test_boxes.py::test_b01 PASSED                                     [ 10%]
+tests/test_boxes.py::test_fixture_row[b01] PASSED                        [ 15%]
+tests/test_boxes.py::test_fixture_row[b02] PASSED                        [ 20%]
+tests/test_boxes.py::test_fixture_row[b03] PASSED                        [ 25%]
+tests/test_boxes.py::test_fixture_row[b04] PASSED                        [ 30%]
+tests/test_boxes.py::test_fixture_row[b05] PASSED                        [ 35%]
+tests/test_boxes.py::test_fixture_row[b06] PASSED                        [ 40%]
+tests/test_boxes.py::test_fixture_row[b07] PASSED                        [ 45%]
+tests/test_boxes.py::test_fixture_row[b08] PASSED                        [ 50%]
+tests/test_boxes.py::test_fixture_row[b09] PASSED                        [ 55%]
+tests/test_boxes.py::test_fixture_row[b10] PASSED                        [ 60%]
+tests/test_evaluator.py::test_iou PASSED                                 [ 65%]
+tests/test_evaluator.py::test_truth_is_used_only_once PASSED             [ 70%]
+tests/test_evaluator.py::test_exact_threshold_is_accepted PASSED         [ 75%]
+tests/test_evaluator.py::test_wrong_class PASSED                         [ 80%]
+tests/test_evaluator.py::test_empty_frame PASSED                         [ 85%]
+tests/test_evaluator.py::test_zero_area_boxes_are_rejected PASSED        [ 90%]
+tests/test_evaluator.py::test_perfect_predictions PASSED                 [ 95%]
+tests/test_evaluator.py::test_empty_predictions PASSED                   [100%]
+
+============================= 20 passed in 0.19s ==============================
